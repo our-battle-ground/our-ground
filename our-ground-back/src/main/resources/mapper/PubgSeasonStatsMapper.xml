@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="me.study.ourgroundback.repository.PubgSeasonStatsMapper">
+
+    <insert id="upsert">
+        INSERT INTO pubg_season_stats (
+            pubg_account_id, platform, season_id, game_mode,
+            rounds_played, wins, top10s, kills, assists,
+            damage_dealt, headshot_kills, longest_kill,
+            d_bnos, time_survived, walk_distance, ride_distance
+        ) VALUES (
+            #{pubgAccountId}, #{platform}, #{seasonId}, #{gameMode},
+            #{roundsPlayed}, #{wins}, #{top10s}, #{kills}, #{assists},
+            #{damageDealt}, #{headshotKills}, #{longestKill},
+            #{dBnos}, #{timeSurvived}, #{walkDistance}, #{rideDistance}
+        )
+        ON DUPLICATE KEY UPDATE
+            rounds_played   = VALUES(rounds_played),
+            wins            = VALUES(wins),
+            top10s          = VALUES(top10s),
+            kills           = VALUES(kills),
+            assists         = VALUES(assists),
+            damage_dealt    = VALUES(damage_dealt),
+            headshot_kills  = VALUES(headshot_kills),
+            longest_kill    = VALUES(longest_kill),
+            d_bnos          = VALUES(d_bnos),
+            time_survived   = VALUES(time_survived),
+            walk_distance   = VALUES(walk_distance),
+            ride_distance   = VALUES(ride_distance),
+            cached_at       = CURRENT_TIMESTAMP
+    </insert>
+
+    <select id="findByAccountIdPlatformSeason" resultType="PubgSeasonStats">
+        SELECT * FROM pubg_season_stats
+        WHERE pubg_account_id = #{accountId}
+          AND platform        = #{platform}
+          AND season_id       = #{seasonId}
+        ORDER BY game_mode
+    </select>
+
+</mapper>

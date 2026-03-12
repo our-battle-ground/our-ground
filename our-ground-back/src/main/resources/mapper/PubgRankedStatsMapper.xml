@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="me.study.ourgroundback.repository.PubgRankedStatsMapper">
+
+    <insert id="upsert">
+        INSERT INTO pubg_ranked_stats (
+            pubg_account_id, platform, season_id, game_mode,
+            current_tier, current_sub_tier, current_rank_point,
+            best_tier, best_sub_tier, best_rank_point,
+            rounds_played, wins, kills, assists,
+            damage_dealt, kda, win_ratio, avg_rank
+        ) VALUES (
+            #{pubgAccountId}, #{platform}, #{seasonId}, #{gameMode},
+            #{currentTier}, #{currentSubTier}, #{currentRankPoint},
+            #{bestTier}, #{bestSubTier}, #{bestRankPoint},
+            #{roundsPlayed}, #{wins}, #{kills}, #{assists},
+            #{damageDealt}, #{kda}, #{winRatio}, #{avgRank}
+        )
+        ON DUPLICATE KEY UPDATE
+            current_tier       = VALUES(current_tier),
+            current_sub_tier   = VALUES(current_sub_tier),
+            current_rank_point = VALUES(current_rank_point),
+            best_tier          = VALUES(best_tier),
+            best_sub_tier      = VALUES(best_sub_tier),
+            best_rank_point    = VALUES(best_rank_point),
+            rounds_played      = VALUES(rounds_played),
+            wins               = VALUES(wins),
+            kills              = VALUES(kills),
+            assists            = VALUES(assists),
+            damage_dealt       = VALUES(damage_dealt),
+            kda                = VALUES(kda),
+            win_ratio          = VALUES(win_ratio),
+            avg_rank           = VALUES(avg_rank),
+            cached_at          = CURRENT_TIMESTAMP
+    </insert>
+
+    <select id="findByAccountIdPlatformSeason" resultType="PubgRankedStats">
+        SELECT * FROM pubg_ranked_stats
+        WHERE pubg_account_id = #{accountId}
+          AND platform        = #{platform}
+          AND season_id       = #{seasonId}
+        ORDER BY game_mode
+    </select>
+
+</mapper>

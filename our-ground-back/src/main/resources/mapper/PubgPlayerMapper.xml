@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="me.study.ourgroundback.repository.PubgPlayerMapper">
+
+    <!-- 없으면 INSERT, 있으면 닉네임 갱신 + cached_at 업데이트 -->
+    <insert id="upsert">
+        INSERT INTO pubg_players (pubg_account_id, pubg_nickname, platform)
+        VALUES (#{pubgAccountId}, #{pubgNickname}, #{platform})
+        ON DUPLICATE KEY UPDATE
+            pubg_nickname = VALUES(pubg_nickname),
+            cached_at     = CURRENT_TIMESTAMP
+    </insert>
+
+    <select id="findByNicknameAndPlatform" resultType="PubgPlayer">
+        SELECT * FROM pubg_players
+        WHERE pubg_nickname = #{nickname}
+          AND platform      = #{platform}
+        LIMIT 1
+    </select>
+
+    <select id="findByAccountIdAndPlatform" resultType="PubgPlayer">
+        SELECT * FROM pubg_players
+        WHERE pubg_account_id = #{accountId}
+          AND platform        = #{platform}
+        LIMIT 1
+    </select>
+
+</mapper>

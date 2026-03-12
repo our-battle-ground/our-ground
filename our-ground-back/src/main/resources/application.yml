@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/pubg_tracker?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: sndwod1874*
+
+server:
+  port: 8080
+
+logging:
+  level:
+    me.study.ourgroundback: DEBUG
+    org.mybatis: DEBUG
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: me.study.ourgroundback.domain
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  secret: pubg-tracker-jwt-secret-key-must-be-at-least-32-bytes-long!!
+  expiration: 3600000   # 1시간 (ms)
+
+pubg:
+  api:
+    key: your_pubg_api_key
+    base-url: https://api.pubg.com/shards?
