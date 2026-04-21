@@ -11,11 +11,11 @@ const PLATFORMS = [
 ];
 
 const RECENT_SEASONS = [
-    "division.bro.official.pc-2024-01",
-    "division.bro.official.pc-2023-10",
-    "division.bro.official.pc-2023-09",
-    "division.bro.official.pc-2023-08",
-    "division.bro.official.pc-2023-07",
+    "division.bro.official.pc-2018-40", // 시즌 40 (2026.02 ~)
+    "division.bro.official.pc-2018-39", // 시즌 39
+    "division.bro.official.pc-2018-38", // 시즌 38
+    "division.bro.official.pc-2018-37", // 시즌 37
+    "division.bro.official.pc-2018-36", // 시즌 36
 ];
 
 /* ──────── Styled ──────── */
@@ -148,7 +148,7 @@ export default function HomePage() {
     const [nickname, setNickname] = useState("");
     const [platform, setPlatform] = useState("steam");
     const [seasonId, setSeasonId] = useState(
-        "division.bro.official.pc-2024-01",
+        "division.bro.official.pc-2018-40",
     );
     const navigate = useNavigate();
 
@@ -198,7 +198,7 @@ export default function HomePage() {
                 <FieldLabel>
                     시즌 ID
                     <Input
-                        placeholder="division.bro.official.pc-2024-01"
+                        placeholder="division.bro.official.pc-2018-40"
                         value={seasonId}
                         onChange={(e) => setSeasonId(e.target.value)}
                         list="season-datalist"
